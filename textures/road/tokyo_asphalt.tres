@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://textures/road/tokyo_asphalt.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://textures/road/Asphalt025A_2K-JPG_Color.jpg" id="2_albedo"]
+[ext_resource type="Texture2D" path="res://textures/road/Asphalt025A_2K-JPG_NormalGL.jpg" id="3_normal"]
+[ext_resource type="Texture2D" path="res://textures/road/Asphalt025A_2K-JPG_Roughness.jpg" id="4_rough"]
+[ext_resource type="Texture2D" path="res://addons/road-generator/resources/road_texture.png" id="5_markings"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/asphalt_albedo = ExtResource("2_albedo")
+shader_parameter/asphalt_normal = ExtResource("3_normal")
+shader_parameter/asphalt_roughness = ExtResource("4_rough")
+shader_parameter/road_markings = ExtResource("5_markings")
+shader_parameter/asphalt_scale = 0.14
+shader_parameter/asphalt_darken = 0.56
+shader_parameter/normal_strength = 1.15
+shader_parameter/roughness_scale = 0.88

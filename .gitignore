@@ -1,0 +1,11 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Unused large external city GLBs (not referenced by active scenes)
+assets/city/
+cars/city.glb
+
+# Godot / plugin hot-reload temp files
+addons/**/bin/~*
+*~

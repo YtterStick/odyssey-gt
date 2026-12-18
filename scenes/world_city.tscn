@@ -1,0 +1,258 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/city_asset_builder.gd" id="1_city_builder"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/car_gtr.tscn" id="4_car_gtr"]
+[ext_resource type="PackedScene" path="res://ui/mobile_controls.tscn" id="5_mobile_controls"]
+[ext_resource type="Script" uid="uid://bxp3i4cnonh8y" path="res://addons/road-generator/nodes/road_manager.gd" id="6_road_manager"]
+[ext_resource type="Script" uid="uid://cph7euje06kel" path="res://addons/road-generator/nodes/road_container.gd" id="7_road_container"]
+[ext_resource type="Script" uid="uid://difs1qg4mpcpw" path="res://addons/road-generator/nodes/road_point.gd" id="8_road_point"]
+[ext_resource type="Material" path="res://textures/road/tokyo_asphalt.tres" id="9_road_mat"]
+[ext_resource type="Texture2D" path="res://textures/sky/tokyo_day_sky_2k.hdr" id="10_sky_hdr"]
+[ext_resource type="Script" path="res://scripts/traffic_manager.gd" id="11_traffic"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ground"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tokyo_ground"]
+albedo_color = Color(0.38, 0.39, 0.41, 1)
+roughness = 0.88
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(2400, 2400)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_tokyo"]
+panorama = ExtResource("10_sky_hdr")
+energy_multiplier = 1.15
+
+[sub_resource type="Sky" id="Sky_tokyo"]
+sky_material = SubResource("PanoramaSkyMaterial_tokyo")
+
+[sub_resource type="Environment" id="Environment_tokyo"]
+background_mode = 2
+sky = SubResource("Sky_tokyo")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.92
+ambient_light_energy = 1.0
+tonemap_mode = 3
+tonemap_exposure = 1.02
+ssr_enabled = true
+ssr_max_steps = 32
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 1.4
+glow_enabled = true
+glow_intensity = 0.32
+glow_bloom = 0.12
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.76, 0.84, 0.92, 1)
+fog_sun_scatter = 0.35
+fog_density = 0.45
+fog_sky_affect = 0.35
+fog_depth_begin = 160.0
+fog_depth_end = 950.0
+
+[node name="WorldCity" type="Node3D"]
+script = ExtResource("1_city_builder")
+
+[node name="RoadManager" type="Node3D" parent="."]
+script = ExtResource("6_road_manager")
+material_resource = ExtResource("9_road_mat")
+density = 4.0
+
+[node name="RoadContainer" type="Node3D" parent="RoadManager"]
+script = ExtResource("7_road_container")
+material_resource = ExtResource("9_road_mat")
+density = 4.0
+
+[node name="RP_001" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -150)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 32.0
+next_mag = 32.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_013")
+next_pt_init = NodePath("../RP_002")
+
+[node name="RP_002" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 130)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 34.0
+next_mag = 34.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_001")
+next_pt_init = NodePath("../RP_003")
+
+[node name="RP_003" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(0.5718, 0, 0.8204, 0, 1, 0, -0.8204, 0, 0.5718, 55, 2.5, 225)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 34.0
+next_mag = 34.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_002")
+next_pt_init = NodePath("../RP_004")
+
+[node name="RP_004" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(-0.1104, 0, 0.9939, 0, 1, 0, -0.9939, 0, -0.1104, 165, 8, 245)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 34.0
+next_mag = 34.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_003")
+next_pt_init = NodePath("../RP_005")
+
+[node name="RP_005" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(-0.5895, 0, 0.8078, 0, 1, 0, -0.8078, 0, -0.5895, 280, 12.5, 200)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 34.0
+next_mag = 34.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_004")
+next_pt_init = NodePath("../RP_006")
+
+[node name="RP_006" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(-0.9985, 0, 0.054, 0, 1, 0, -0.054, 0, -0.9985, 350, 13.5, 110)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 32.0
+next_mag = 32.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_005")
+next_pt_init = NodePath("../RP_007")
+
+[node name="RP_007" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(-0.9971, 0, 0.0767, 0, 1, 0, -0.0767, 0, -0.9971, 290, 13, 15)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 30.0
+next_mag = 30.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_006")
+next_pt_init = NodePath("../RP_008")
+
+[node name="RP_008" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(-0.9751, 0, 0.2216, 0, 1, 0, -0.2216, 0, -0.9751, 365, 12, -85)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 32.0
+next_mag = 32.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_007")
+next_pt_init = NodePath("../RP_009")
+
+[node name="RP_009" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(-0.8214, 0, -0.5704, 0, 1, 0, 0.5704, 0, -0.8214, 340, 8.5, -205)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 34.0
+next_mag = 34.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_008")
+next_pt_init = NodePath("../RP_010")
+
+[node name="RP_010" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(-0.0487, 0, -0.9988, 0, 1, 0, 0.9988, 0, -0.0487, 240, 4, -265)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 32.0
+next_mag = 32.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_009")
+next_pt_init = NodePath("../RP_011")
+
+[node name="RP_011" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 135, 1, -215)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 28.0
+next_mag = 28.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_010")
+next_pt_init = NodePath("../RP_012")
+
+[node name="RP_012" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(-0.1104, 0, -0.9939, 0, 1, 0, 0.9939, 0, -0.1104, 65, 0.1, -265)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 30.0
+next_mag = 30.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_011")
+next_pt_init = NodePath("../RP_013")
+
+[node name="RP_013" type="Node3D" parent="RoadManager/RoadContainer"]
+transform = Transform3D(0.884, 0, 0.468, 0, 1, 0, -0.468, 0, 0.884, -45, 0.1, -235)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 2, 1, 1])
+prior_mag = 30.0
+next_mag = 30.0
+lane_width = 4.2
+shoulder_width_l = 2.0
+shoulder_width_r = 2.0
+prior_pt_init = NodePath("../RP_012")
+next_pt_init = NodePath("../RP_001")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("WorldBoundaryShape3D_ground")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+material_override = SubResource("StandardMaterial3D_tokyo_ground")
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_tokyo")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.368688, 0.439385, 0, 0.766044, 0.642788, -0.573576, -0.526541, 0.627507, 0, 50, 0)
+light_color = Color(1, 0.97, 0.91, 1)
+light_energy = 1.85
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_blur = 1.2
+directional_shadow_mode = 2
+directional_shadow_max_distance = 340.0
+
+[node name="TrafficManager" type="Node3D" parent="."]
+script = ExtResource("11_traffic")
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="CarGTR" parent="." instance=ExtResource("4_car_gtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="MobileControls" parent="." instance=ExtResource("5_mobile_controls")]

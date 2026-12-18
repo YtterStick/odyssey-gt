@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://bgsvbisp3wgmq"]
+
+[ext_resource type="PackedScene" uid="uid://be6nrf0b8j4l0" path="res://demo/assets/models/RockA.tscn" id="1_7t5mc"]
+[ext_resource type="Script" uid="uid://cpq6pvbfiywcr" path="res://scripts/day_night_cycle.gd" id="2_day_night"]
+[ext_resource type="PackedScene" uid="uid://bwvtgwartxt0g" path="res://demo/assets/models/RockB.tscn" id="2_lakw3"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="3_hud"]
+[ext_resource type="Texture2D" uid="uid://dq0edpqrr8bce" path="res://textures/terrain/packed_sand_albedo.res" id="3_pm21f"]
+[ext_resource type="Texture2D" uid="uid://bycs3eql8bo3w" path="res://textures/terrain/packed_sand_normal.res" id="4_2lf6f"]
+[ext_resource type="PackedScene" path="res://scenes/car_gtr.tscn" id="4_car_gtr"]
+[ext_resource type="Texture2D" uid="uid://byioav3m6ucky" path="res://textures/terrain/packed_rock_albedo.res" id="5_7iits"]
+[ext_resource type="PackedScene" path="res://ui/mobile_controls.tscn" id="5_mobile_controls"]
+[ext_resource type="Texture2D" uid="uid://cxcxgkrl8b1pp" path="res://textures/terrain/packed_rock_normal.res" id="6_oo54l"]
+[ext_resource type="Script" uid="uid://bxp3i4cnonh8y" path="res://addons/road-generator/nodes/road_manager.gd" id="6_road_manager"]
+[ext_resource type="Texture2D" uid="uid://67t4vwj06c8a" path="res://textures/terrain/packed_gravel_albedo.res" id="7_kpybi"]
+[ext_resource type="Script" uid="uid://cph7euje06kel" path="res://addons/road-generator/nodes/road_container.gd" id="7_road_container"]
+[ext_resource type="Texture2D" uid="uid://rudmaqlmh1xi" path="res://textures/terrain/packed_gravel_normal.res" id="8_ctatt"]
+[ext_resource type="Script" uid="uid://difs1qg4mpcpw" path="res://addons/road-generator/nodes/road_point.gd" id="8_road_point"]
+[ext_resource type="Material" uid="uid://dpashsuk5lr4x" path="res://addons/road-generator/resources/road_texture.material" id="9_road_mat"]
+[ext_resource type="Script" uid="uid://ddwneivua66lt" path="res://scripts/canyon_terrain_setup.gd" id="10_canyon_setup"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_xgqkh"]
+_shader_parameters = {
+&"auto_base_texture": null,
+&"auto_height_reduction": 0.08,
+&"auto_overlay_texture": null,
+&"auto_shader": null,
+&"auto_slope": 1.25,
+&"bias_distance": null,
+&"blend_sharpness": 0.85,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null
+}
+world_background = 0
+auto_shader_enabled = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_munwf"]
+name = "CanyonRock_0"
+scene_file = ExtResource("1_7t5mc")
+height_offset = -0.35
+density = 0.036441512
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 180.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_ts3gi"]
+name = "CanyonRock_1"
+id = 1
+scene_file = ExtResource("2_lakw3")
+height_offset = -0.35
+density = 0.029499011
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 180.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_0nbtd"]
+name = "Desert Sand"
+albedo_texture = ExtResource("3_pm21f")
+normal_texture = ExtResource("4_2lf6f")
+uv_scale = 0.14
+detiling_rotation = 0.25
+detiling_shift = 0.25
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_37qwj"]
+name = "Red Sandstone"
+id = 1
+albedo_texture = ExtResource("5_7iits")
+normal_texture = ExtResource("6_oo54l")
+uv_scale = 0.09
+detiling_rotation = 0.25
+detiling_shift = 0.25
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_navra"]
+name = "Canyon Gravel"
+id = 2
+albedo_texture = ExtResource("7_kpybi")
+normal_texture = ExtResource("8_ctatt")
+uv_scale = 0.22
+detiling_rotation = 0.25
+detiling_shift = 0.25
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_luhhm"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_munwf"), SubResource("Terrain3DMeshAsset_ts3gi")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_0nbtd"), SubResource("Terrain3DTextureAsset_37qwj"), SubResource("Terrain3DTextureAsset_navra")])
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ground"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.66, 0.47, 0.33, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(2600, 2600)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.42, 0.62, 0.84, 1)
+sky_horizon_color = Color(0.95, 0.88, 0.76, 1)
+sky_curve = 0.18
+ground_bottom_color = Color(0.48, 0.31, 0.21, 1)
+ground_horizon_color = Color(0.95, 0.88, 0.76, 1)
+sun_angle_max = 35.0
+sun_curve = 0.12
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_color = Color(0.52, 0.38, 0.28, 1)
+ambient_light_sky_contribution = 0.8
+ambient_light_energy = 0.95
+tonemap_mode = 3
+tonemap_exposure = 1.05
+ssao_enabled = true
+ssao_radius = 1.8
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.48
+glow_bloom = 0.2
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.96, 0.82, 0.65, 1)
+fog_sun_scatter = 0.65
+fog_density = 0.85
+fog_sky_affect = 0.55
+fog_depth_begin = 80.0
+fog_depth_end = 680.0
+
+[node name="World" type="Node3D" unique_id=816577814]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1038869548]
+data_directory = "res://terrain_data"
+material = SubResource("Terrain3DMaterial_xgqkh")
+assets = SubResource("Terrain3DAssets_luhhm")
+displacement_sharpness = 0.5
+top_level = true
+script = ExtResource("10_canyon_setup")
+metadata/_edit_lock_ = true
+
+[node name="RoadManager" type="Node3D" parent="." unique_id=809298213]
+script = ExtResource("6_road_manager")
+
+[node name="RoadContainer" type="Node3D" parent="RoadManager" unique_id=48100185]
+script = ExtResource("7_road_container")
+material_resource = ExtResource("9_road_mat")
+density = 4.0
+
+[node name="RP_001" type="Node3D" parent="RoadManager/RoadContainer" unique_id=1863651509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -55)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 30.0
+next_mag = 30.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_011")
+next_pt_init = NodePath("../RP_002")
+
+[node name="RP_002" type="Node3D" parent="RoadManager/RoadContainer" unique_id=690973836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 55)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 30.0
+next_mag = 30.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_001")
+next_pt_init = NodePath("../RP_003")
+
+[node name="RP_003" type="Node3D" parent="RoadManager/RoadContainer" unique_id=1312884872]
+transform = Transform3D(0.6771, 0, 0.7359, 0, 1, 0, -0.7359, 0, 0.6771, 35, 4, 145)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 28.0
+next_mag = 28.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_002")
+next_pt_init = NodePath("../RP_004")
+
+[node name="RP_004" type="Node3D" parent="RoadManager/RoadContainer" unique_id=121857723]
+transform = Transform3D(-0.2873, 0, 0.9578, 0, 1, 0, -0.9578, 0, -0.2873, 125, 10.5, 170)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 28.0
+next_mag = 28.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_003")
+next_pt_init = NodePath("../RP_005")
+
+[node name="RP_005" type="Node3D" parent="RoadManager/RoadContainer" unique_id=770229595]
+transform = Transform3D(-0.9923, 0, 0.124, 0, 1, 0, -0.124, 0, -0.9923, 185, 15.5, 100)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 28.0
+next_mag = 28.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_004")
+next_pt_init = NodePath("../RP_006")
+
+[node name="RP_006" type="Node3D" parent="RoadManager/RoadContainer" unique_id=393162247]
+transform = Transform3D(-0.9996, 0, -0.027, 0, 1, 0, 0.027, 0, -0.9996, 145, 19, 10)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 28.0
+next_mag = 28.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_005")
+next_pt_init = NodePath("../RP_007")
+
+[node name="RP_007" type="Node3D" parent="RoadManager/RoadContainer" unique_id=1991282742]
+transform = Transform3D(-0.9905, 0, -0.1376, 0, 1, 0, 0.1376, 0, -0.9905, 180, 17.5, -85)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 28.0
+next_mag = 28.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_006")
+next_pt_init = NodePath("../RP_008")
+
+[node name="RP_008" type="Node3D" parent="RoadManager/RoadContainer" unique_id=6065786]
+transform = Transform3D(-0.5787, 0, -0.8155, 0, 1, 0, 0.8155, 0, -0.5787, 120, 13, -170)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 30.0
+next_mag = 30.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_007")
+next_pt_init = NodePath("../RP_009")
+
+[node name="RP_009" type="Node3D" parent="RoadManager/RoadContainer" unique_id=2138066817]
+transform = Transform3D(-0.0767, 0, -0.997, 0, 1, 0, 0.997, 0, -0.0767, 25, 8.5, -195)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 30.0
+next_mag = 30.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_008")
+next_pt_init = NodePath("../RP_010")
+
+[node name="RP_010" type="Node3D" parent="RoadManager/RoadContainer" unique_id=671840227]
+transform = Transform3D(0.5547, 0, -0.8321, 0, 1, 0, 0.8321, 0, 0.5547, -75, 5, -185)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 26.0
+next_mag = 26.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_009")
+next_pt_init = NodePath("../RP_011")
+
+[node name="RP_011" type="Node3D" parent="RoadManager/RoadContainer" unique_id=1131268246]
+transform = Transform3D(0.8662, 0, 0.4997, 0, 1, 0, -0.4997, 0, 0.8662, -95, 2.2, -115)
+script = ExtResource("8_road_point")
+traffic_dir = Array[int]([2, 1])
+lanes = Array[int]([2, 4, 4, 2])
+prior_mag = 28.0
+next_mag = 28.0
+lane_width = 4.2
+prior_pt_init = NodePath("../RP_010")
+next_pt_init = NodePath("../RP_001")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=976642559]
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground" unique_id=1942850392]
+shape = SubResource("WorldBoundaryShape3D_ground")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground" unique_id=698903332]
+visible = false
+material_override = SubResource("StandardMaterial3D_ground")
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=784884389]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1999084043]
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_blur = 1.2
+directional_shadow_max_distance = 320.0
+
+[node name="DayNightCycle" type="Node3D" parent="." unique_id=1244353676 node_paths=PackedStringArray("sun", "world_environment")]
+script = ExtResource("2_day_night")
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+time_of_day = 0.72
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=850989890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="CarGTR" parent="." unique_id=510968287 instance=ExtResource("4_car_gtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="HUD" parent="." unique_id=920022854 node_paths=PackedStringArray("day_night_cycle") instance=ExtResource("3_hud")]
+day_night_cycle = NodePath("../DayNightCycle")
+
+[node name="MobileControls" parent="." unique_id=1204903412 instance=ExtResource("5_mobile_controls")]

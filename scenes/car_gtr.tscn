@@ -1,0 +1,135 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/car_controller.gd" id="1_car_controller"]
+[ext_resource type="PackedScene" uid="uid://v14syf8ahjr1" path="res://cars/2019_nissan_gt-r_r35_varis_kamikaze_r_supersonic.glb" id="2_gtr_model"]
+[ext_resource type="Script" path="res://scripts/tire_effects.gd" id="3_tire_effects"]
+[ext_resource type="Script" path="res://scripts/car_audio.gd" id="4_car_audio"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(2, 1.2, 4.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brake"]
+albedo_color = Color(0.55, 0.03, 0.03, 1)
+emission = Color(1, 0.06, 0.02, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_brake"]
+size = Vector3(1.38, 0.08, 0.03)
+
+[node name="CarGTR" type="VehicleBody3D" node_paths=PackedStringArray("headlights", "brake_lights_mesh", "camera_pivot")]
+mass = 1750.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.05, 0.05)
+script = ExtResource("1_car_controller")
+max_engine_force = 3200.0
+max_brake_force = 120.0
+max_steer_angle = 0.42
+headlights = NodePath("Lights/Headlights")
+brake_lights_mesh = NodePath("Lights/BrakeLights")
+camera_pivot = NodePath("CameraPivot")
+
+[node name="CarModel" parent="." instance=ExtResource("2_gtr_model")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="Wheel_FL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79, 0.35, 1.42)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 0.02
+wheel_radius = 0.35
+wheel_rest_length = 0.14
+wheel_friction_slip = 3.0
+suspension_travel = 0.22
+suspension_stiffness = 45.0
+suspension_max_force = 18000.0
+damping_compression = 0.85
+damping_relaxation = 0.92
+
+[node name="Wheel_FR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79, 0.35, 1.42)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 0.02
+wheel_radius = 0.35
+wheel_rest_length = 0.14
+wheel_friction_slip = 3.0
+suspension_travel = 0.22
+suspension_stiffness = 45.0
+suspension_max_force = 18000.0
+damping_compression = 0.85
+damping_relaxation = 0.92
+
+[node name="Wheel_RL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.35, -1.35)
+use_as_traction = true
+wheel_roll_influence = 0.02
+wheel_radius = 0.35
+wheel_rest_length = 0.14
+wheel_friction_slip = 3.2
+suspension_travel = 0.22
+suspension_stiffness = 45.0
+suspension_max_force = 18000.0
+damping_compression = 0.85
+damping_relaxation = 0.92
+
+[node name="Wheel_RR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.35, -1.35)
+use_as_traction = true
+wheel_roll_influence = 0.02
+wheel_radius = 0.35
+wheel_rest_length = 0.14
+wheel_friction_slip = 3.2
+suspension_travel = 0.22
+suspension_stiffness = 45.0
+suspension_max_force = 18000.0
+damping_compression = 0.85
+damping_relaxation = 0.92
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Headlights" type="Node3D" parent="Lights"]
+visible = false
+
+[node name="LeftHeadlight" type="SpotLight3D" parent="Lights/Headlights"]
+transform = Transform3D(-1, 0, 0, 0, 0.994522, 0.104528, 0, 0.104528, -0.994522, 0.68, 0.68, 2.15)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 8.0
+spot_range = 80.0
+spot_attenuation = 1.15
+spot_angle = 46.0
+
+[node name="RightHeadlight" type="SpotLight3D" parent="Lights/Headlights"]
+transform = Transform3D(-1, 0, 0, 0, 0.994522, 0.104528, 0, 0.104528, -0.994522, -0.68, 0.68, 2.15)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 8.0
+spot_range = 80.0
+spot_attenuation = 1.15
+spot_angle = 46.0
+
+[node name="BrakeLights" type="MeshInstance3D" parent="Lights"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, -2.17)
+material_override = SubResource("StandardMaterial3D_brake")
+mesh = SubResource("BoxMesh_brake")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+transform = Transform3D(-1, 0, 0, 0, 0.978148, 0.207912, 0, 0.207912, -0.978148, 0, 1.42, 0)
+spring_length = 5.4
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 62.0
+far = 1600.0
+
+[node name="TireEffects" type="Node3D" parent="."]
+script = ExtResource("3_tire_effects")
+
+[node name="CarAudio" type="Node" parent="."]
+script = ExtResource("4_car_audio")
